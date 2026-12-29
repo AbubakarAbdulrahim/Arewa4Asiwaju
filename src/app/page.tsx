@@ -15,6 +15,7 @@ import {
   getPublicLeadership,
 } from "@/lib/content/public-content";
 import { buildCoordinatorDirectoryFromLeadership } from "@/lib/content/coordinator-directory";
+import { LiveStatisticsSection } from "@/components/public/LiveStatisticsSection";
 
 const priorities = [
   {
@@ -179,10 +180,13 @@ export default async function HomePage() {
           <div className="site-container grid items-center gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14">
             <div className="max-w-2xl">
               <h1 className="display-title home-hero-title mt-4 max-w-2xl text-ink">
-                <span className="text-brand-forest">2 Million</span> target for Arewa students&apos; support for Asiwaju
+                <span className="text-brand-forest">Student-led action</span> for Northern Nigeria
               </h1>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-                Organising a digital membership and student support initiative aimed at connecting and mobilising a 2 million student support target across the 19 Northern States and the FCT in support of President Asiwaju Bola Ahmed Tinubu ahead of the 2027 general elections. Beyond politics, we stand for impact—championing student welfare, educational development, empowerment, and life-changing opportunities that translate support into meaningful progress for Northern Nigerian students.
+                Arewa for Asiwaju connects students and young organisers across the 19 Northern
+                States and the FCT. We champion student welfare, civic participation, educational
+                development, and practical opportunities through coordinated campus and community
+                action.
               </p>
               <div className="responsive-cta-group mt-7 flex gap-3">
                 <Link className="button-primary" href="/register">
@@ -199,11 +203,16 @@ export default async function HomePage() {
           </div>
         </section>
 
+        <LiveStatisticsSection />
+
         {/* Northern Nigeria Interactive Map & Regional Reach */}
         <RegionalReach />
 
         {/* State coordinators section */}
-        <section className="border-b border-line bg-paper py-12 sm:py-16" aria-labelledby="state-coordinators-heading">
+        <section
+          className="border-b border-line bg-paper py-12 sm:py-16"
+          aria-labelledby="state-coordinators-heading"
+        >
           <div className="site-container">
             <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
               <div>
@@ -212,7 +221,10 @@ export default async function HomePage() {
                   State coordinators across the North
                 </h2>
               </div>
-              <Link href="/state-coordinators" className="inline-flex items-center gap-2 text-sm font-bold text-brand-forest hover:underline">
+              <Link
+                href="/state-coordinators"
+                className="inline-flex items-center gap-2 text-sm font-bold text-brand-forest hover:underline"
+              >
                 Explore directory <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </Link>
             </div>
@@ -227,19 +239,22 @@ export default async function HomePage() {
                     Our movement is built on state-level coordination.
                   </h3>
                   <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
-                    From university chapters to state-level leadership, A4A connects student delegates, coordinators, and community organisers across Northern Nigeria.
+                    From university chapters to state-level leadership, A4A connects student
+                    delegates, coordinators, and community organisers across Northern Nigeria.
                   </p>
                 </div>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div className="rounded-md border border-line bg-paper p-4">
-                    <p className="text-xs uppercase tracking-[0.18em] text-muted">Coverage</p>
-                    <p className="mt-2 text-3xl font-extrabold text-ink">19</p>
-                    <p className="mt-1 text-sm text-muted">Northern states + FCT</p>
+                    <p className="text-xs uppercase tracking-[0.18em] text-muted">Campus network</p>
+                    <p className="mt-2 text-lg font-extrabold text-ink">University-led</p>
+                    <p className="mt-1 text-sm text-muted">Student chapters and campus delegates</p>
                   </div>
                   <div className="rounded-md border border-line bg-paper p-4">
-                    <p className="text-xs uppercase tracking-[0.18em] text-muted">Structure</p>
-                    <p className="mt-2 text-3xl font-extrabold text-ink">Zonal</p>
-                    <p className="mt-1 text-sm text-muted">Campus and state chapters</p>
+                    <p className="text-xs uppercase tracking-[0.18em] text-muted">
+                      Grassroots network
+                    </p>
+                    <p className="mt-2 text-lg font-extrabold text-ink">Ward to national</p>
+                    <p className="mt-1 text-sm text-muted">State, LGA, ward and support units</p>
                   </div>
                 </div>
               </div>
@@ -247,7 +262,10 @@ export default async function HomePage() {
               {featuredCoordinators.length > 0 && (
                 <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
                   {featuredCoordinators.map((coordinator) => (
-                    <article key={coordinator.id} className="rounded-md border border-line bg-paper p-4 sm:p-5">
+                    <article
+                      key={coordinator.id}
+                      className="rounded-md border border-line bg-paper p-4 sm:p-5"
+                    >
                       <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-forest">
                         {coordinator.unit_name ?? "Movement leadership"}
                       </p>
@@ -308,36 +326,45 @@ export default async function HomePage() {
           aria-labelledby="achievements-heading"
         >
           <div className="site-container">
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between border-b border-line pb-4">
+            <div className="grid gap-4 border-b border-line pb-6 md:grid-cols-[0.7fr_1.3fr] md:items-end">
               <div>
                 <p className="eyebrow">Renewed Hope Agenda</p>
                 <h2 id="achievements-heading" className="section-title mt-2">
                   Verified policy progress
                 </h2>
               </div>
-              <p className="text-xs text-muted max-w-sm">
-                Figures are from official State House statements; dates shown.
-              </p>
+              <div className="md:flex md:justify-end">
+                <p className="max-w-md text-sm leading-relaxed text-muted">
+                  Selected programme figures reported in official State House statements.
+                </p>
+              </div>
             </div>
 
-            <div className="mt-8 grid gap-6 divide-y divide-line sm:grid-cols-3 sm:gap-8 sm:divide-y-0 sm:divide-x">
-              {achievements.map(({ area, figure, title, copy, date, source }, i) => (
-                <article key={area} className={i > 0 ? "pt-6 sm:pt-0 sm:pl-8" : ""}>
-                  <span className="text-xs font-bold uppercase tracking-wider text-brand-forest">
-                    {area}
-                  </span>
-                  <p className="mt-1 font-mono text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
-                    {figure}
-                  </p>
-                  <h3 className="mt-2 text-base font-bold text-ink">{title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{copy}</p>
-                  <div className="mt-4 flex items-center justify-between text-xs text-muted">
-                    <span>{date}</span>
+            <div className="mt-2 divide-y divide-line">
+              {achievements.map(({ area, figure, title, copy, date, source }) => (
+                <article
+                  key={area}
+                  className="grid gap-4 py-7 sm:grid-cols-[0.7fr_1.3fr] sm:items-start md:grid-cols-[0.55fr_0.45fr_1fr]"
+                >
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-forest">
+                      {area}
+                    </p>
+                    <p className="mt-2 font-mono text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+                      {figure}
+                    </p>
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold leading-snug text-ink">{title}</h3>
+                    <p className="mt-2 text-xs leading-relaxed text-muted">{date}</p>
+                  </div>
+                  <div className="md:border-l md:border-line md:pl-6">
+                    <p className="text-sm leading-relaxed text-muted">{copy}</p>
                     <a
                       href={source}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 font-bold text-brand-forest underline-offset-4 hover:underline"
+                      className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-brand-forest underline-offset-4 hover:underline"
                     >
                       Source <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
                     </a>
@@ -399,8 +426,8 @@ export default async function HomePage() {
                 Be part of the student movement.
               </h2>
               <p className="mt-2 text-sm text-white/85 sm:text-base">
-                Join thousands of students and youth delegates organising for the Renewed Hope
-                Agenda across Northern Nigeria.
+                Register to connect with student leaders and community organisers across Northern
+                Nigeria and the FCT.
               </p>
             </div>
             <Link className="button-primary button-on-dark shrink-0 font-bold" href="/register">

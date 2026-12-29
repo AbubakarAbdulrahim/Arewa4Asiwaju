@@ -99,4 +99,4 @@ export const siteUrl =
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : undefined) ||
   (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined) ||
-  (env.APP_ENV === "production" ? "https://a4astudentwing.vercel.app" : env.NEXT_PUBLIC_APP_URL);
+  (env.APP_ENV === "production" ? "https://a4astudentwing.org" : env.NEXT_PUBLIC_APP_URL);

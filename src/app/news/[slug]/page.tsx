@@ -24,7 +24,11 @@ export async function generateMetadata({
           title: item.title,
           description: item.excerpt,
           images: item.cover_image
-            ? [item.cover_image]
+            ? [
+                item.cover_image.startsWith("/brand/")
+                  ? `${siteUrl}${item.cover_image}`
+                  : `${siteUrl}/brand/arewa-for-asiwaju-a4a.jpg`,
+              ]
             : [`${siteUrl}/brand/arewa-for-asiwaju-a4a.jpg`],
         },
         twitter: {

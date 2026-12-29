@@ -378,24 +378,18 @@ export function NorthernMap() {
             Contact State Coordinator
           </Link>
         </div>
-
-        {/* Selected LGA sample preview */}
-        <div className="mt-5 border-t border-line pt-4">
-          <p className="text-xs font-bold text-muted uppercase tracking-wider">
-            Sample Local Governments
-          </p>
-          <p className="mt-1.5 text-xs leading-relaxed text-muted">
-            {selectedState.lgas.slice(0, 6).join(", ")}
-            {selectedState.lgas.length > 6 ? `, and ${selectedState.lgas.length - 6} more` : ""}.
-          </p>
-        </div>
       </div>
 
-      {/* Screen reader text list fallback */}
-      <details className="lg:col-span-2 border-t border-line pt-4 text-sm text-muted">
-        <summary className="cursor-pointer font-semibold text-ink hover:text-brand-forest focus-visible:outline-2">
-          View full text list of all 19 northern states and the FCT
-        </summary>
+      <section
+        className="lg:col-span-2 border-t border-line pt-5 text-sm text-muted"
+        aria-labelledby="state-list-heading"
+      >
+        <h3
+          id="state-list-heading"
+          className="text-xs font-bold uppercase tracking-[0.14em] text-ink"
+        >
+          Northern states and the FCT
+        </h3>
         <div className="mt-4 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
           {(["North-West", "North-East", "North-Central"] as const).map((zone) => (
             <div key={zone} className="rounded-sm border border-line bg-paper p-3.5">
@@ -410,8 +404,12 @@ export function NorthernMap() {
               </ul>
             </div>
           ))}
+          <div className="rounded-sm border border-line bg-paper p-3.5">
+            <h4 className="font-bold text-ink">Federal Capital Territory</h4>
+            <p className="mt-2 text-xs font-medium text-muted">Abuja, FCT</p>
+          </div>
         </div>
-      </details>
+      </section>
     </div>
   );
 }

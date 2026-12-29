@@ -281,8 +281,14 @@ export function RegistrationForm() {
     body.set("acceptedNotice", "true");
     body.set("website", "");
     body.set("profilePhoto", photo!);
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 180_000);
     try {
-      const response = await fetch("/api/register", { method: "POST", body });
+      const response = await fetch("/api/register", {
+        method: "POST",
+        body,
+        signal: controller.signal,
+      });
       const result = (await response.json()) as RegistrationResult & {
         error?: string;
         issues?: Array<{ field: string; message: string }>;
@@ -296,10 +302,19 @@ export function RegistrationForm() {
       setRegistration(result);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (submitError) {
-      setError(
-        submitError instanceof Error ? submitError.message : "Registration could not be completed.",
-      );
+      if (submitError instanceof DOMException && submitError.name === "AbortError") {
+        setError(
+          "Registration is taking longer than expected. Please wait briefly, then sign in with your email or retry the same registration.",
+        );
+      } else {
+        setError(
+          submitError instanceof Error
+            ? submitError.message
+            : "Registration could not be completed.",
+        );
+      }
     } finally {
+      window.clearTimeout(timeoutId);
       setSubmitting(false);
     }
   }

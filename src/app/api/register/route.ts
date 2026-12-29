@@ -17,6 +17,8 @@ const acceptedResponse = {
     "If you already have a membership, sign in to access your card. Otherwise, retry later or contact member support.",
 };
 
+export const maxDuration = 300;
+
 function json(body: object, status = 200) {
   return NextResponse.json(body, {
     status,
@@ -167,6 +169,86 @@ export async function POST(request: NextRequest) {
   });
   if (createdUser.error || !createdUser.data.user) {
     if (createdUser.error && isDuplicateAccount(createdUser.error)) {
+      const existingProfile = await admin
+        .from("profiles")
+        .select("id")
+        .eq("email", parsed.data.email)
+        .maybeSingle();
+      if (!existingProfile.error && existingProfile.data?.id) {
+        const existingMembership = await admin
+          .from("memberships")
+          .select("id,membership_number")
+          .eq("profile_id", existingProfile.data.id)
+          .eq("status", "active")
+          .maybeSingle();
+        if (!existingMembership.error && existingMembership.data?.id) {
+          const existingCard = await admin
+            .from("id_cards")
+            .select("id,pdf_storage_path")
+            .eq("membership_id", existingMembership.data.id)
+            .eq("status", "active")
+            .order("card_version", { ascending: false })
+            .limit(1)
+            .maybeSingle();
+          if (!existingCard.error && existingCard.data?.id) {
+            let cardStatus = await processMembershipCard(
+              existingProfile.data.id,
+              existingMembership.data.id,
+              existingCard.data.id,
+            ).catch(() => "failed" as const);
+            if (cardStatus === "failed") {
+              cardStatus = await processMembershipCard(
+                existingProfile.data.id,
+                existingMembership.data.id,
+                existingCard.data.id,
+              ).catch(() => "failed" as const);
+            }
+            if (cardStatus === "ready") {
+              const cardRecord = await admin
+                .from("id_cards")
+                .select("pdf_storage_path")
+                .eq("id", existingCard.data.id)
+                .eq("status", "active")
+                .maybeSingle();
+              if (!cardRecord.error && cardRecord.data?.pdf_storage_path) {
+                const [preview, download] = await Promise.all([
+                  admin.storage
+                    .from("member-id-cards")
+                    .createSignedUrl(cardRecord.data.pdf_storage_path, 600),
+                  admin.storage
+                    .from("member-id-cards")
+                    .createSignedUrl(cardRecord.data.pdf_storage_path, 600, {
+                      download: `A4A-${existingMembership.data.membership_number}.pdf`,
+                    }),
+                ]);
+                return json(
+                  {
+                    ok: true,
+                    membershipNumber: existingMembership.data.membership_number,
+                    cardStatus,
+                    previewUrl: preview.error ? null : preview.data.signedUrl,
+                    downloadUrl: download.error ? null : download.data.signedUrl,
+                    message: "Your existing membership and ID card are ready.",
+                  },
+                  201,
+                );
+              }
+            }
+            return json(
+              {
+                ok: true,
+                membershipNumber: existingMembership.data.membership_number,
+                cardStatus,
+                previewUrl: null,
+                downloadUrl: null,
+                message:
+                  "Your existing membership is saved. The ID card is still processing; sign in to your member portal shortly.",
+              },
+              201,
+            );
+          }
+        }
+      }
       return json(acceptedResponse, 202);
     }
     logger.error("registration.auth_account_create_failed");

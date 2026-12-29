@@ -37,7 +37,7 @@ test("Vercel Preview APP_ENV maps to staging without accepting unknown environme
 
 test("origin policy accepts the request origin when the configured app URL differs", () => {
   assert.equal(
-    isTrustedOrigin("https://a4astudentwing.vercel.app", "https://a4astudentwing.vercel.app", [
+    isTrustedOrigin("https://a4astudentwing.org", "https://a4astudentwing.org", [
       "http://localhost:3000",
     ]),
     true,
@@ -46,20 +46,20 @@ test("origin policy accepts the request origin when the configured app URL diffe
 
 test("origin policy still rejects cross-site and malformed origins", () => {
   assert.equal(
-    isTrustedOrigin("https://attacker.example", "https://a4astudentwing.vercel.app", [
+    isTrustedOrigin("https://attacker.example", "https://a4astudentwing.org", [
       "http://localhost:3000",
     ]),
     false,
   );
   assert.equal(
     isTrustedOrigin(
-      "https://a4astudentwing.vercel.app/path",
-      "https://a4astudentwing.vercel.app",
+      "https://a4astudentwing.org/path",
+      "https://a4astudentwing.org",
       [],
     ),
     false,
   );
-  assert.equal(isTrustedOrigin(null, "https://a4astudentwing.vercel.app", []), false);
+  assert.equal(isTrustedOrigin(null, "https://a4astudentwing.org", []), false);
 });
 
 test("TOTP QR data is encoded as an SVG data URL without double-prefixing", () => {

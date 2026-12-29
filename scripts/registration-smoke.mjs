@@ -16,10 +16,17 @@ form.set("firstName", "Registration");
 form.set("middleName", "");
 form.set("lastName", "Smoke Test");
 form.set("email", email);
+form.set("password", "SmokeTest123!");
+form.set("confirmPassword", "SmokeTest123!");
+form.set("phone", "+2348012345678");
 form.set("stateOfResidence", "Kano");
 form.set("lgaOfResidence", "Kano Municipal");
+form.set("ward", "SHARADA");
+form.set("isStudent", "yes");
 form.set("institutionType", "tertiary");
 form.set("institutionName", "Smoke Test University");
+form.set("courseOfStudy", "Computer Science");
+form.set("studyLevel", "300 level");
 form.set("acceptedNotice", "true");
 form.set(
   "profilePhoto",
@@ -31,10 +38,13 @@ let profileId;
 try {
   const response = await fetch(new URL("/api/register", appUrl), { method: "POST", body: form });
   const result = await response.json();
-  if (response.status !== 201)
+  if (response.status !== 201) {
     throw new Error(`Registration returned ${response.status}: ${JSON.stringify(result)}`);
-  if (!/^A4A-\d{4}-KN-\d{6,}$/.test(result.membershipNumber ?? "")) {
-    throw new Error("Registration did not return a valid membership number");
+  }
+  if (!/^A4A-\d{4}-KN-(?:[A-Z0-9]{3,5}[0-9]{3,}|[0-9]{6,})$/.test(result.membershipNumber ?? "")) {
+    throw new Error(
+      `Registration did not return a valid membership number: ${JSON.stringify(result)}`,
+    );
   }
   if (result.cardStatus !== "ready" || !result.previewUrl || !result.downloadUrl) {
     throw new Error(`Card generation did not complete: ${JSON.stringify(result)}`);
@@ -50,6 +60,22 @@ try {
   const downloadBytes = new Uint8Array(await download.arrayBuffer());
   if (new TextDecoder().decode(downloadBytes.slice(0, 5)) !== "%PDF-") {
     throw new Error("Card download does not contain PDF bytes");
+  }
+
+  const retryResponse = await fetch(new URL("/api/register", appUrl), {
+    method: "POST",
+    body: form,
+  });
+  const retryResult = await retryResponse.json();
+  if (
+    retryResponse.status !== 201 ||
+    retryResult.membershipNumber !== result.membershipNumber ||
+    retryResult.cardStatus !== "ready" ||
+    !retryResult.downloadUrl
+  ) {
+    throw new Error(
+      `Duplicate registration retry did not recover the existing card: ${JSON.stringify(retryResult)}`,
+    );
   }
   console.log(`STAGING_REGISTRATION_OK ${result.membershipNumber}`);
 } finally {

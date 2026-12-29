@@ -10,23 +10,22 @@ const dateFormat = new Intl.DateTimeFormat("en-NG", {
 });
 
 function approvedImageUrl(value: string | null) {
-  if (!value) return null;
+  if (!value) return "/brand/arewa-for-asiwaju-a4a.jpg";
   if (value.startsWith("/brand/") && !value.includes("..")) return value;
-  if (!env.NEXT_PUBLIC_SUPABASE_URL) return null;
+  if (!env.NEXT_PUBLIC_SUPABASE_URL) return "/brand/arewa-for-asiwaju-a4a.jpg";
   try {
     const candidate = new URL(value);
     const storageOrigin = new URL(env.NEXT_PUBLIC_SUPABASE_URL).origin;
     return candidate.protocol === "https:" && candidate.origin === storageOrigin
       ? candidate.href
-      : null;
+      : "/brand/arewa-for-asiwaju-a4a.jpg";
   } catch {
-    return null;
+    return "/brand/arewa-for-asiwaju-a4a.jpg";
   }
 }
 
 export function PublicContentImage({ src, alt }: { src: string | null; alt: string }) {
   const image = approvedImageUrl(src);
-  if (!image) return null;
   return (
     <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-md border border-line bg-surface">
       <Image
