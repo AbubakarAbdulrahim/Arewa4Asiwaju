@@ -16,9 +16,9 @@ Only after all checks pass should the release owner enable registration and reco
 
 ## Rollback
 
-- For an application defect, revert to the last known-good Vercel deployment and verify health checks. Check scheduled cron configuration separately after rollback; do not assume rollback handles database or scheduled-job changes.
+- For an application defect, roll back to the last known-good Cloudflare Worker version and verify health checks. Check Cron Trigger configuration separately after rollback; do not assume rollback handles database or scheduled-job changes.
 - For a database defect, stop the affected workflow using feature/configuration flags where possible, preserve evidence, and apply a reviewed forward fix. Restore a backup only under incident leadership because restore can discard subsequent data.
 - Disable public registration if membership creation, card issuance, access control, or privacy checks fail. Do not claim success based only on UI responses.
 - Record impact, affected data, mitigation and notification decisions in the incident log. Follow the approved incident-response and data-breach procedure.
 
-No production deployment or production smoke test has yet occurred.
+The Cloudflare Worker and domain are reported live. Production smoke-test evidence and the remaining release gates above must still be recorded before declaring launch readiness.

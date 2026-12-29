@@ -6,7 +6,7 @@
 **Date:** October 9, 2026  
 **Status:** Approved & Baselined  
 **Project:** Arewa4Asiwaju Digital Platform  
-**Target Environment:** Next.js (App Router), Supabase (PostgreSQL, Auth, Storage, RLS), Vercel, Cloudflare
+**Target Environment:** Next.js (App Router) deployed to Cloudflare Workers; Supabase (PostgreSQL, Auth, Storage, RLS). Worker deployment wiring is managed outside this repository.
 
 ---
 

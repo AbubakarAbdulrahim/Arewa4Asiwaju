@@ -1,5 +1,5 @@
 import "server-only";
-import { cacheLife, cacheTag } from "next/cache";
+import { unstable_cache } from "next/cache";
 import { createClient } from "@supabase/supabase-js";
 import { env, hasSupabaseConfig } from "@/lib/env";
 
@@ -40,8 +40,6 @@ export function splitEventsByDate(items: PublicEvent[], now: number) {
 }
 
 export async function getPublicContentTime(): Promise<number> {
-  "use cache";
-  cacheLife("minutes");
   return Date.now();
 }
 
@@ -66,81 +64,106 @@ function publicClient() {
   });
 }
 
-export async function getAnnouncements(): Promise<PublicResult<PublicAnnouncement>> {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("public-announcements");
-  const client = publicClient();
-  if (!client) return { state: "not-configured", items: [] };
-  const { data, error } = await client
-    .from("announcements")
-    .select("id,title,slug,excerpt,content,category,cover_image,published_at")
-    .eq("is_published", true)
-    .order("published_at", { ascending: false, nullsFirst: false })
-    .limit(50);
-  if (error) return { state: "unavailable", items: [] };
-  return { state: "ready", items: (data ?? []) as PublicAnnouncement[] };
+const getAnnouncementsCached = unstable_cache(
+  async (): Promise<PublicResult<PublicAnnouncement>> => {
+    const client = publicClient();
+    if (!client) return { state: "not-configured", items: [] };
+    const { data, error } = await client
+      .from("announcements")
+      .select("id,title,slug,excerpt,content,category,cover_image,published_at")
+      .eq("is_published", true)
+      .order("published_at", { ascending: false, nullsFirst: false })
+      .limit(50);
+    if (error) return { state: "unavailable", items: [] };
+    return { state: "ready", items: (data ?? []) as PublicAnnouncement[] };
+  },
+  ["public-announcements", env.NEXT_PUBLIC_SUPABASE_URL ?? ""],
+  { revalidate: 60, tags: ["public-announcements"] },
+);
+
+export function getAnnouncements(): Promise<PublicResult<PublicAnnouncement>> {
+  return getAnnouncementsCached();
 }
 
-export async function getAnnouncement(slug: string): Promise<PublicAnnouncement | null> {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("public-announcements");
-  const client = publicClient();
-  if (!client) return null;
-  const { data, error } = await client
-    .from("announcements")
-    .select("id,title,slug,excerpt,content,category,cover_image,published_at")
-    .eq("slug", slug)
-    .eq("is_published", true)
-    .maybeSingle();
-  if (error) return null;
-  return data as PublicAnnouncement | null;
+const getAnnouncementCached = unstable_cache(
+  async (slug: string): Promise<PublicAnnouncement | null> => {
+    const client = publicClient();
+    if (!client) return null;
+    const { data, error } = await client
+      .from("announcements")
+      .select("id,title,slug,excerpt,content,category,cover_image,published_at")
+      .eq("slug", slug)
+      .eq("is_published", true)
+      .maybeSingle();
+    if (error) return null;
+    return data as PublicAnnouncement | null;
+  },
+  ["public-announcement", env.NEXT_PUBLIC_SUPABASE_URL ?? ""],
+  { revalidate: 60, tags: ["public-announcements"] },
+);
+
+export function getAnnouncement(slug: string): Promise<PublicAnnouncement | null> {
+  return getAnnouncementCached(slug);
 }
 
-export async function getEvents(): Promise<PublicResult<PublicEvent>> {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("public-events");
-  const client = publicClient();
-  if (!client) return { state: "not-configured", items: [] };
-  const { data, error } = await client
-    .from("events")
-    .select(
-      "id,title,slug,description,category,venue,state_code,is_virtual,banner_url,start_date,end_date,capacity",
-    )
-    .eq("is_published", true)
-    .order("start_date", { ascending: true })
-    .limit(50);
-  if (error) return { state: "unavailable", items: [] };
-  return { state: "ready", items: (data ?? []) as PublicEvent[] };
+const getEventsCached = unstable_cache(
+  async (): Promise<PublicResult<PublicEvent>> => {
+    const client = publicClient();
+    if (!client) return { state: "not-configured", items: [] };
+    const { data, error } = await client
+      .from("events")
+      .select(
+        "id,title,slug,description,category,venue,state_code,is_virtual,banner_url,start_date,end_date,capacity",
+      )
+      .eq("is_published", true)
+      .order("start_date", { ascending: true })
+      .limit(50);
+    if (error) return { state: "unavailable", items: [] };
+    return { state: "ready", items: (data ?? []) as PublicEvent[] };
+  },
+  ["public-events", env.NEXT_PUBLIC_SUPABASE_URL ?? ""],
+  { revalidate: 60, tags: ["public-events"] },
+);
+
+export function getEvents(): Promise<PublicResult<PublicEvent>> {
+  return getEventsCached();
 }
 
-export async function getEvent(slug: string): Promise<PublicEvent | null> {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("public-events");
-  const client = publicClient();
-  if (!client) return null;
-  const { data, error } = await client
-    .from("events")
-    .select(
-      "id,title,slug,description,category,venue,state_code,is_virtual,banner_url,start_date,end_date,capacity",
-    )
-    .eq("slug", slug)
-    .eq("is_published", true)
-    .maybeSingle();
-  if (error) return null;
-  return data as PublicEvent | null;
+const getEventCached = unstable_cache(
+  async (slug: string): Promise<PublicEvent | null> => {
+    const client = publicClient();
+    if (!client) return null;
+    const { data, error } = await client
+      .from("events")
+      .select(
+        "id,title,slug,description,category,venue,state_code,is_virtual,banner_url,start_date,end_date,capacity",
+      )
+      .eq("slug", slug)
+      .eq("is_published", true)
+      .maybeSingle();
+    if (error) return null;
+    return data as PublicEvent | null;
+  },
+  ["public-event", env.NEXT_PUBLIC_SUPABASE_URL ?? ""],
+  { revalidate: 60, tags: ["public-events"] },
+);
+
+export function getEvent(slug: string): Promise<PublicEvent | null> {
+  return getEventCached(slug);
 }
 
-export async function getPublicLeadership(): Promise<PublicLeader[]> {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("public-leadership");
-  const client = publicClient();
-  if (!client) return [];
-  const { data, error } = await client.rpc("get_public_leadership");
-  if (error || !Array.isArray(data)) return [];
-  return data as unknown as PublicLeader[];
+const getPublicLeadershipCached = unstable_cache(
+  async (): Promise<PublicLeader[]> => {
+    const client = publicClient();
+    if (!client) return [];
+    const { data, error } = await client.rpc("get_public_leadership");
+    if (error || !Array.isArray(data)) return [];
+    return data as unknown as PublicLeader[];
+  },
+  ["public-leadership", env.NEXT_PUBLIC_SUPABASE_URL ?? ""],
+  { revalidate: 60, tags: ["public-leadership"] },
+);
+
+export function getPublicLeadership(): Promise<PublicLeader[]> {
+  return getPublicLeadershipCached();
 }

@@ -1,8 +1,6 @@
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { PreferencesForm } from "@/components/portal/PortalActions";
 
-export const instant = false;
-
 export default async function MemberPreferencesPage() {
   const supabase = await createServerSupabaseClient();
   const {

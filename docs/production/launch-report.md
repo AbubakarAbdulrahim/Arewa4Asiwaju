@@ -12,7 +12,7 @@
 
 ## Not complete
 
-There is no production hosting/domain/TLS, production Supabase project, Cloudflare configuration, verified SMTP delivery, production monitoring, verified restore rehearsal, initial administrator, or controlled production test. Current linked Supabase target is staging; all current migrations are now applied there. Local staging registration is enabled with a proposed notice. No production migrations have been applied.
+The Cloudflare Worker and custom domain are reported live. Production Supabase target, verified SMTP delivery, production monitoring, restore rehearsal, initial administrator, and controlled production test remain unverified. The linked Supabase target in this workspace is staging; all current migrations are applied there. Local staging registration is enabled with a proposed notice. No production migrations have been applied from this workspace.
 
 ## Required before public launch
 

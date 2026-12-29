@@ -2,7 +2,7 @@
 
 ## Notifications
 
-`notification_outbox` is the durable delivery queue. `/api/cron/process-notifications` is protected by `CRON_SECRET`, claims up to 25 records with `FOR UPDATE SKIP LOCKED`, and records provider-confirmed success or retry/failure state. Vercel schedules it every 15 minutes, which requires a Pro or Enterprise plan; Hobby only permits daily schedules. Email and SMS are intentionally disabled until a provider webhook URL and secret are configured. Event registration creates an in-platform notification, stored in the private `in_app_notifications` table and visible only to the target member. Members can mark notifications read but cannot edit their content.
+`notification_outbox` is the durable delivery queue. `/api/cron/process-notifications` is protected by `CRON_SECRET`, claims up to 25 records with `FOR UPDATE SKIP LOCKED`, and records provider-confirmed success or retry/failure state. Configure its scheduled invocation in the Cloudflare deployment workflow and verify it independently; this repository currently has no custom Worker scheduled handler. Email and SMS are intentionally disabled until a provider webhook URL and secret are configured. Event registration creates an in-platform notification, stored in the private `in_app_notifications` table and visible only to the target member. Members can mark notifications read but cannot edit their content.
 
 The worker sends an idempotency key equal to the outbox ID. Providers must treat it as an idempotency key and return a provider message ID only after accepting the message. No delivery is reported before that confirmation.
 

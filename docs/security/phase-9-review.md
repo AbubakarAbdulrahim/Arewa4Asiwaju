@@ -45,7 +45,7 @@ No field Core Web Vitals report is available: there is no deployed RUM dataset o
 - The public Supabase URL and anon key are now present in `.env.local`, and the configured build passes. Registration is still disabled; the app URL is still localhost, while the service-role key, approved consent notice/version, rate-limit secret, and cron secret are missing. Secret values are intentionally not included here.
 - The first production super administrator must be assigned through a trusted project-owner operation; public self-service role bootstrap is intentionally absent.
 - Email/SMS provider accounts and credentials are not configured, so external notification delivery, provider webhooks, and provider retries were not exercised.
-- `vercel.json` schedules notification work every 15 minutes. That schedule requires Vercel Pro or Enterprise; Hobby permits only daily cron schedules.
+- Scheduled notification and registration-cleanup invocations must be verified in Cloudflare before relying on them. This repository currently has no custom Worker scheduled handler or checked-in Cron Trigger configuration.
 - Staging migrations, staging RLS, Storage permissions, backup restoration, realistic load, field Web Vitals, and a full accessibility review remain outstanding.
 
 ## Readiness decision

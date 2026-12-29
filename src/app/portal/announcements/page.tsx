@@ -1,8 +1,6 @@
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import Link from "next/link";
 
-export const instant = false;
-
 export default async function MemberAnnouncementsPage() {
   const supabase = await createServerSupabaseClient();
   const { data, error } = await supabase

@@ -1,8 +1,6 @@
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { SupportRequestForm } from "@/components/portal/PortalActions";
 
-export const instant = false;
-
 export default async function MemberSupportPage() {
   const supabase = await createServerSupabaseClient();
   const {

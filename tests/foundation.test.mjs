@@ -7,7 +7,7 @@ import { inspectMemberPhoto } from "../src/lib/security/member-photo.ts";
 import { isTrustedOrigin } from "../src/lib/security/origin-policy.ts";
 import { getTotpQrDataUrl } from "../src/lib/auth/totp-qr.ts";
 
-test("Vercel Preview APP_ENV maps to staging without accepting unknown environments", () => {
+test("Preview APP_ENV maps to staging without accepting unknown environments", () => {
   const preview = spawnSync(
     process.execPath,
     [

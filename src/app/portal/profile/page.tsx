@@ -1,8 +1,6 @@
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { ProfileForm } from "@/components/portal/PortalActions";
 
-export const instant = false;
-
 export default async function MemberProfilePage() {
   const supabase = await createServerSupabaseClient();
   const {

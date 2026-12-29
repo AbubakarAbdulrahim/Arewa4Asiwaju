@@ -2,8 +2,6 @@ import Link from "next/link";
 import { CardReissueButton } from "@/components/cards/CardReissueButton";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
-export const instant = false;
-
 export default async function MemberCardPage() {
   const supabase = await createServerSupabaseClient();
   const {

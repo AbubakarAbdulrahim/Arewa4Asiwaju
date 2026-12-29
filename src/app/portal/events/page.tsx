@@ -1,8 +1,6 @@
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { EventRegistrationAction } from "@/components/portal/PortalActions";
 
-export const instant = false;
-
 export default async function MemberEventsPage() {
   const supabase = await createServerSupabaseClient();
   const {

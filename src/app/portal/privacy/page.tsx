@@ -1,8 +1,6 @@
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { PrivacyRequestForm } from "@/components/portal/PortalActions";
 
-export const instant = false;
-
 const labels: Record<string, string> = {
   access: "Access my data",
   rectification: "Correct my data",

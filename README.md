@@ -20,13 +20,7 @@ Supporter registration and account authentication
 
 Membership profiles and membership records.
 
-<<<<<<< HEAD
-Use a separate Supabase project and distinct credentials for local development, staging, and production. Set `APP_ENV` to `development`, `staging`, or `production`, and set `NEXT_PUBLIC_APP_URL` for each environment. For compatibility, `APP_ENV=preview` is normalized to `staging` on Vercel Preview deployments. In Vercel, configure environment variables separately for Development, Preview (staging), and Production; production secrets must not be copied into preview deployments. Store `SUPABASE_SERVICE_ROLE_KEY` only as a server-side environment variable. Never commit `.env.local`, provider credentials, or production data.
-=======
-
 Digital ID-card generation and administrative approval workflows
-
-> > > > > > > df66ad66cfe5bf603dbe260f9d70503332dd5db9
 
 Role-based access for authorised administrative users
 
@@ -43,6 +37,14 @@ Administrative audit trails and data-request workflows
 Database access controls using PostgreSQL Row Level Security (RLS)
 
 Feature availability may vary while development is in progress.
+
+Use separate Supabase projects and credentials for local development,
+staging, and production. Set `APP_ENV` to `development`, `staging`, or
+`production`, and set `NEXT_PUBLIC_APP_URL` for each environment.
+`APP_ENV=preview` is normalized to `staging`. Configure Cloudflare Worker
+bindings and encrypted secrets separately for staging and production.
+Store `SUPABASE_SERVICE_ROLE_KEY` only as a server-side secret. Never
+commit `.env.local`, provider credentials, or production data.
 
 Technology Stack
 
@@ -62,7 +64,9 @@ checks as configured in the repository
 
 CI: GitHub Actions
 
-Deployment: Vercel
+Deployment target: Cloudflare Workers. Deployment wiring is managed outside
+this repository; a custom Worker entry point and Wrangler configuration are
+not currently checked in.
 
 Source control: Git and GitHub
 
@@ -189,11 +193,14 @@ Never disable security policies simply to make a test pass.
 
 Environment Configuration and Deployment
 
-Vercel
+Cloudflare Workers
 
-Connect the GitHub repository to Vercel and configure environment
-variables separately for Development, Preview, and
-Production as appropriate.
+The application targets Cloudflare Workers, but this repository currently
+does not include a custom Worker entry point, Wrangler configuration, or
+Cloudflare-specific build and deploy scripts. Manage deployment settings,
+bindings, and encrypted secrets in the Cloudflare deployment workflow.
+Cache Components and Partial Prefetching are disabled; public Supabase
+content queries use 60-second server-side caching.
 
 For a typical workflow:
 
@@ -206,15 +213,9 @@ credentials.
 Production: APP_ENV=production and production Supabase
 credentials.
 
-Make sure the environment variables are assigned to the Vercel
-environment that is actually building the deployment. A deployment from
-the dev branch is commonly a Preview deployment unless the Vercel
-project is configured otherwise.
-
-After changing environment variables, trigger a new deployment so the
-build receives the updated values. Keep application environment labels
-and Supabase project credentials consistent with the intended
-deployment.
+Keep each Worker environment's `APP_ENV`, app URL, and Supabase
+credentials consistent. Do not copy production secrets into staging.
+After changing build-time public values, rebuild and deploy the Worker.
 
 GitHub Actions
 
@@ -294,7 +295,7 @@ Build fails while validating APP_ENV
 
 The environment validator expects development, staging, or
 production. Check the actual value provided to the build and make sure
-APP_ENV is configured for the correct Vercel environment. Do not
+APP_ENV is configured for the correct Cloudflare Worker environment. Do not
 confuse APP_ENV with NODE_ENV, which Next.js manages.
 
 Supabase is not connecting
@@ -311,7 +312,7 @@ and local services. Inspect the first SQL or test assertion failure,
 then review migrations, test fixtures, and RLS policies. Do not bypass
 the test suite to make CI green.
 
-Vercel shows no successful production deployment
+Cloudflare shows no successful production deployment
 
 Check the deployment status and build logs. Confirm that the correct Git
 repository and branch are connected, the necessary environment variables
