@@ -142,12 +142,12 @@ export function LiveStatisticsSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden border-y border-line bg-[#f2f5f1] py-12 text-ink sm:py-16"
+      className="relative overflow-hidden border-y border-line bg-surface py-12 text-ink sm:py-16"
       aria-labelledby="live-statistics-heading"
     >
       <div className="absolute inset-y-0 left-0 w-1.5 bg-brand-forest" aria-hidden="true" />
       <div className="site-container">
-        <div className="flex flex-col gap-3 border-b border-[#cdd8cf] pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-3 border-b border-line pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-forest">
               National reach
@@ -173,20 +173,20 @@ export function LiveStatisticsSection() {
           </div>
         ) : !cards ? (
           <div
-            className="mt-7 grid grid-cols-2 divide-x divide-y divide-[#ccd7ce] border-b border-[#ccd7ce] sm:mt-8 md:grid-cols-4 md:divide-y-0"
+            className="mt-7 grid grid-cols-2 divide-x divide-y divide-line border-b border-line sm:mt-8 md:grid-cols-4 md:divide-y-0"
             aria-busy="true"
             aria-label="Loading live statistics"
           >
             {[0, 1, 2, 3].map((item) => (
               <div key={item} className="min-h-36 px-4 py-5 sm:min-h-40 sm:px-6 sm:py-6">
-                <div className="h-3 w-20 animate-pulse rounded-sm bg-[#ccd7ce]" />
-                <div className="mt-7 h-9 w-3/4 animate-pulse rounded-sm bg-[#ccd7ce]" />
-                <div className="mt-4 h-3 w-4/5 animate-pulse rounded-sm bg-[#dde5df]" />
+                <div className="h-3 w-20 animate-pulse rounded-sm bg-line" />
+                <div className="mt-7 h-9 w-3/4 animate-pulse rounded-sm bg-line" />
+                <div className="mt-4 h-3 w-4/5 animate-pulse rounded-sm bg-line/60" />
               </div>
             ))}
           </div>
         ) : (
-          <dl className="mt-7 grid grid-cols-2 divide-x divide-y divide-[#ccd7ce] border-b border-[#ccd7ce] sm:mt-8 md:grid-cols-4 md:divide-y-0">
+          <dl className="mt-7 grid grid-cols-2 divide-x divide-y divide-line border-b border-line sm:mt-8 md:grid-cols-4 md:divide-y-0">
             {cards.map(({ label, detail, value, suffix, featured }) => (
               <div key={label} className="group min-h-36 px-4 py-5 sm:min-h-40 sm:px-6 sm:py-6">
                 <dt className="min-h-9 text-[0.68rem] font-bold uppercase leading-relaxed tracking-[0.11em] text-muted sm:text-xs">
@@ -199,7 +199,7 @@ export function LiveStatisticsSection() {
                 >
                   <CountUp value={value} started={started} suffix={suffix} />
                 </dd>
-                <p className="mt-3 text-xs leading-relaxed text-white/65 sm:text-sm">{detail}</p>
+                <p className="mt-3 text-xs leading-relaxed text-muted sm:text-sm">{detail}</p>
               </div>
             ))}
           </dl>
