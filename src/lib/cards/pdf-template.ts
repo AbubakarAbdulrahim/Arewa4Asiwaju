@@ -107,6 +107,23 @@ function wrapFullName(
   throw new Error("card_name_does_not_fit");
 }
 
+async function loadLogoBytes(appUrl: string) {
+  try {
+    return await readFile(
+      path.join(process.cwd(), "public", "brand", "arewa-for-asiwaju-a4a.jpg"),
+    );
+  } catch {
+    let response: Response;
+    try {
+      response = await fetch(new URL("/brand/arewa-for-asiwaju-a4a.jpg", appUrl));
+    } catch {
+      throw new Error("card_logo_unavailable");
+    }
+    if (!response.ok) throw new Error("card_logo_unavailable");
+    return new Uint8Array(await response.arrayBuffer());
+  }
+}
+
 export async function generateMembershipCardPdfTemplate(
   input: CardGenerationInput,
   appUrl: string,
@@ -130,9 +147,7 @@ export async function generateMembershipCardPdfTemplate(
   const regular = await pdf.embedFont(StandardFonts.Helvetica);
   const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
   const mono = await pdf.embedFont(StandardFonts.CourierBold);
-  const logoBytes = await readFile(
-    path.join(process.cwd(), "public", "brand", "arewa-for-asiwaju-a4a.jpg"),
-  );
+  const logoBytes = await loadLogoBytes(appUrl);
   const logo = await pdf.embedJpg(logoBytes);
   let memberPhoto:
     Awaited<ReturnType<typeof pdf.embedJpg>> | Awaited<ReturnType<typeof pdf.embedPng>> | null =

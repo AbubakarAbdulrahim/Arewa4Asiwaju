@@ -1,6 +1,7 @@
 import "server-only";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { generateMembershipCardPdf } from "@/lib/cards/id-card-generator";
+import { logger } from "@/lib/logger";
 
 export type CardProcessingState = "ready" | "processing" | "failed";
 
@@ -129,6 +130,7 @@ export async function processMembershipCard(
       error instanceof Error && /^[a-z0-9_]{1,64}$/.test(error.message)
         ? error.message
         : "card_generation_failed";
+    logger.error("membership_card.generation_failed", { error_code: knownCode });
     await admin
       .from("card_generation_jobs")
       .update({

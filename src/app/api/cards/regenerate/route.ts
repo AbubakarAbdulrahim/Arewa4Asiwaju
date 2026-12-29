@@ -65,9 +65,17 @@ export async function POST(request: NextRequest) {
       membership.data.id,
       card.id_card_id,
     ).catch(() => "failed" as const);
+    if (cardStatus === "failed")
+      return NextResponse.json(
+        { error: "We could not generate your replacement card. Please contact support." },
+        { status: 503, headers: { "Cache-Control": "no-store" } },
+      );
     return NextResponse.json(
       { ok: true, cardStatus },
-      { headers: { "Cache-Control": "no-store" } },
+      {
+        status: cardStatus === "processing" ? 202 : 200,
+        headers: { "Cache-Control": "no-store" },
+      },
     );
   } catch {
     return NextResponse.json(
